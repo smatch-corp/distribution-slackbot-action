@@ -124,16 +124,25 @@ async function getAssociatedCommitMessages(
   ]
 }
 
-async function getPreviousRelease() {
-  const octoClient = getOctoClient()
+function getCurrentTagName(ref: string | undefined): string | undefined {
+  return ref?.startsWith('refs/tags/')
+    ? ref.slice('refs/tags/'.length)
+    : undefined
+}
 
-  const latestTwoReleases = await octoClient.rest.repos.listReleases({
+export async function getPreviousRelease() {
+  const octoClient = getOctoClient()
+  const currentTag = getCurrentTagName(github.context.ref)
+
+  const releases = await octoClient.rest.repos.listReleases({
     owner: github.context.repo.owner,
     repo: github.context.repo.repo,
-    per_page: 2
+    per_page: 10
   })
 
-  const previousRelease = latestTwoReleases?.data.at(-1)
+  const previousRelease = releases.data.find(
+    release => !release.draft && release.tag_name !== currentTag
+  )
   if (!previousRelease) {
     throw new Error('No previous release found')
   }
