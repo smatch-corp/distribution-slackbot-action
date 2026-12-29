@@ -43,8 +43,8 @@ const textBeforeFormatting = [
 const sleep = (ms: number) => new Promise(resolve => setTimeout(resolve, ms))
 
 beforeAll(() => {
-  vi.stubEnv('SLACKBOT_TOKEN', process.env.SLACKBOT_TOKEN!)
-  vi.stubEnv('GITHUB_TOKEN', process.env.GITHUB_TOKEN!)
+  vi.stubEnv('SLACKBOT_TOKEN', process.env.SLACKBOT_TOKEN)
+  vi.stubEnv('GITHUB_TOKEN', process.env.GITHUB_TOKEN)
 
   // Mock error/warning/info/debug
   vi.spyOn(core, 'error').mockImplementation(vi.fn())
